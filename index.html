@@ -459,7 +459,9 @@ let diagDate='';
 // SETTINGS
 // ============================================================
 function openSettings(){
-  document.getElementById('webhook-url-input').value=localStorage.getItem('webhookUrl')||'';
+  const DEFAULT_WEBHOOK='https://chat.googleapis.com/v1/spaces/AAQAAirMcUo/messages?key=AIzaSyDdI0hCZtE6vySjMm-WEfRq3CPzqKqqsHI&token=XvxhkvkfHa6txG3jbV6K0wBuKAXpnc2Mk9A2Brp0QYY';
+  const stored=(localStorage.getItem('webhookUrl')||'').trim();
+  document.getElementById('webhook-url-input').value=stored||DEFAULT_WEBHOOK;
   document.getElementById('settings-modal').classList.add('active');
 }
 function closeSettings(){
@@ -624,7 +626,8 @@ function toggleAll(){
 // ============================================================
 async function sendWebhook(){
   const DEFAULT_WEBHOOK='https://chat.googleapis.com/v1/spaces/AAQAAirMcUo/messages?key=AIzaSyDdI0hCZtE6vySjMm-WEfRq3CPzqKqqsHI&token=XvxhkvkfHa6txG3jbV6K0wBuKAXpnc2Mk9A2Brp0QYY';
-  const url=localStorage.getItem('webhookUrl')||DEFAULT_WEBHOOK;
+  const stored=localStorage.getItem('webhookUrl')||'';
+  const url=stored.trim()||DEFAULT_WEBHOOK;
   if(!url||!url.startsWith('http'))return;
 
   // Google Chat用メッセージ整形
